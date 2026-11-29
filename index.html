@@ -564,9 +564,11 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
 
-    <form name="creative-pack" method="POST" data-netlify="true" netlify-honeypot="company" id="contact-form" class="glass" novalidate>
-      <input type="hidden" name="form-name" value="creative-pack">
-      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <form name="creative-pack" method="POST" id="contact-form" class="glass" novalidate>
+      <input type="hidden" name="_subject" value="New Creative Pack request">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <p class="hp"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
       <div class="field">
         <label for="f-name">Your name</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -670,7 +672,7 @@ footer a:hover{color:var(--ink)}
     try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
   });
 
-  // Contact form: posts to Netlify Forms without leaving the page
+  // Contact form: posts to FormSubmit (AJAX) without leaving the page
   var form=document.getElementById('contact-form'),st=document.getElementById('form-status'),btn=document.getElementById('f-submit');
   function say(cls,msg){st.className='status '+cls;st.textContent=msg;st.hidden=false}
   form.addEventListener('submit',function(e){
@@ -683,9 +685,11 @@ footer a:hover{color:var(--ink)}
       bad.focus();return;
     }
     btn.disabled=true;
-    var body=new URLSearchParams(new FormData(form)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body})
-      .then(function(r){if(!r.ok)throw 0;form.reset();say('ok','Thanks. We\'ve got your request and will reply within one working day.')})
+    var data=Object.fromEntries(new FormData(form));
+    data._replyto=data.email;
+    fetch('https://formsubmit.co/ajax/hello@calderandpike.co.uk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){if(!j||j.success===false||j.success==='false')throw 0;form.reset();say('ok','Thanks. We\'ve got your request and will reply within one working day.')})
       .catch(function(){say('err','That didn\'t send. Please email hello@calderandpike.co.uk instead.')})
       .finally(function(){btn.disabled=false});
   });

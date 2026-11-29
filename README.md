@@ -11,5 +11,5 @@ Files: index.html, privacy.html, og-image.png (social preview, 1200x630), robots
 
 ## Deploy (Netlify, free tier)
 1. Netlify > Add new site > Deploy manually > drag this folder in.
-2. The contact form works automatically (Netlify Forms). Turn on email notifications under Site > Forms.
+2. The contact form uses FormSubmit (formsubmit.co), so it works on any host. The first real submission sends an activation email to hello@calderandpike.co.uk: click the link in it once, or no messages are delivered.
 3. Domain management > add calderandpike.co.uk and point DNS at Netlify.
