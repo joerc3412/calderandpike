@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E4D3B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23F6F6F2' text-anchor='middle'%3E%26amp;%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: white page over a live dot grid; content on clear glass panels; deep green for actions and one full green band. No gradients. Single light theme by choice. */
 :root{
@@ -87,7 +87,7 @@ p{margin:0}
 .site-head.scrolled .bar{--glass:var(--glass-strong)}
 .progress{position:absolute;left:24px;right:24px;bottom:0;height:2px;background:var(--green);transform-origin:left;transform:scaleX(var(--p,0));border-radius:2px}
 .wordmark{font-family:var(--serif);font-size:1.25rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
-.wordmark .amp{font-style:italic;color:var(--green);padding:0 .06em}
+.wordmark .amp{color:var(--green);padding:0 .06em}
 .nav{display:flex;align-items:center;gap:2px;font-size:.9375rem}
 .nav a{text-decoration:none;color:var(--ink-2);padding:9px 14px;border-radius:999px;transition:background .2s,color .2s}
 .nav a:hover,.nav a.active{color:var(--ink);background:var(--green-tint)}
@@ -114,7 +114,7 @@ section > .wrap{padding-block:clamp(48px,8vw,96px)}
 /* Hero */
 .hero > .wrap{padding-block:clamp(40px,7vw,88px) clamp(48px,8vw,96px);display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
 .hero h1{font-size:var(--s4);max-width:14ch}
-.hero h1 em{font-style:italic;color:var(--green)}
+.hero h1 em{font-style:normal;color:var(--green)}
 .hero .sub{margin-top:24px;font-size:var(--s1);color:var(--ink-2);max-width:44ch}
 .hero .actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
 .hero .fine{margin-top:18px;font-size:var(--s-1);color:var(--ink-3)}
@@ -153,7 +153,7 @@ section > .wrap{padding-block:clamp(48px,8vw,96px)}
 .pack-item h3{font-size:var(--s1)}
 .pack-item p{color:var(--ink-2);font-size:.9375rem}
 .pack-item .back p{color:var(--ink);font-size:.9rem}
-.pack-item .back q{font-family:var(--serif);font-style:italic;font-size:1.05rem;quotes:"“" "”"}
+.pack-item .back q{font-family:var(--serif);font-size:1.05rem;quotes:"“" "”"}
 .flip{margin-top:auto;align-self:flex-start;font:600 .8125rem var(--sans);color:var(--green);background:var(--green-tint);border:0;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s}
 .flip:hover{background:var(--green);color:var(--green-ink)}
 @media (max-width:960px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
@@ -192,7 +192,7 @@ section > .wrap{padding-block:clamp(48px,8vw,96px)}
 /* Steps + live delivery calendar */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .steps li{padding:24px;min-width:0}
-.steps .num{font-family:var(--serif);font-style:italic;color:var(--green);font-size:1.125rem}
+.steps .num{font-family:var(--serif);color:var(--green);font-size:1.125rem}
 .steps h3{font-size:var(--s1);margin:8px 0 8px}
 .steps p{color:var(--ink-2)}
 @media (max-width:820px){.steps{grid-template-columns:1fr}}
