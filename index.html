@@ -689,8 +689,10 @@ footer a:hover{color:var(--ink)}
     data._replyto=data.email;
     fetch('https://formsubmit.co/ajax/hello@calderandpike.co.uk',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(j){if(!j||j.success===false||j.success==='false')throw 0;form.reset();say('ok','Thanks. We\'ve got your request and will reply within one working day.')})
-      .catch(function(){say('err','That didn\'t send. Please email hello@calderandpike.co.uk instead.')})
+      .then(function(j){if(!j||j.success===false||j.success==='false')throw (j&&j.message)||0;form.reset();say('ok','Thanks. We\'ve got your request and will reply within one working day.')})
+      .catch(function(m){
+        if(typeof m==='string'&&/activat/i.test(m)){say('err','This form is waiting to be activated. Please email hello@calderandpike.co.uk for now.');console.warn('FormSubmit:',m);return}
+        say('err','That didn\'t send. Please email hello@calderandpike.co.uk instead.')})
       .finally(function(){btn.disabled=false});
   });
 
