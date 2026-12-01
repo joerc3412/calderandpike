@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://calderandpike.co.uk/sitemap.xml
+Sitemap: https://www.calderandpike.co.uk/sitemap.xml
