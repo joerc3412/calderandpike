@@ -7,7 +7,7 @@ Files: index.html, privacy.html, og-image.png (social preview, 1200x630), robots
 ## Before going live
 - Fill the yellow [placeholders]: company number / sole trader name (footer), legal name, address, providers and date (privacy.html).
 - Set up hello@calderandpike.co.uk on the domain.
-- Add the first sample pack to the "Sample work" section when ready.
+- Add the first sample ads and pilot results to the "Sample work" section when ready.
 
 ## Deploy (Vercel, free Hobby plan)
 1. vercel.com > Add New > Project > import joerc3412/calderandpike. Framework preset: Other. No build command, output directory: root. Deploy.
