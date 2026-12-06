@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Product photo ad</title>
+<!--
+  Product photo ad. One real product photo, one headline, one fact line, the shop's name.
+  Rendered by ads/render.mjs at 1080x1080, 1080x1350 and 1080x1920 (?f=square|portrait|story).
+  DEMO CONTENT: "Moorfield Apothecary" is a made-up shop. Photo: "Rosemary Oil in a bottle and
+  rosemary herb" by formulatehealth, CC BY 2.0, via Wikimedia Commons. Swap in the real shop's
+  photo, copy and colours before showing this to anyone.
+-->
+<script>
+  document.documentElement.dataset.f = new URLSearchParams(location.search).get('f') || 'square';
+</script>
+<style>
+  @font-face { font-family: "Libre Caslon Text"; font-weight: 400; font-style: normal;
+    src: url(../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 400; font-style: normal;
+    src: url(../node_modules/@fontsource/public-sans/files/public-sans-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-weight: 600; font-style: normal;
+    src: url(../node_modules/@fontsource/public-sans/files/public-sans-latin-600-normal.woff2) format("woff2"); }
+
+  :root {
+    --ink: #14181A;
+    --ink-2: #4A524E;
+    --green: #1E4D3B;
+    --green-deep: #153829;
+    --ground: #E6EEE9;
+    --pad: 72px;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    display: grid;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Public Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .photo { overflow: hidden; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .copy { display: flex; flex-direction: column; padding: 0 var(--pad); }
+  h1 {
+    font-family: "Libre Caslon Text", serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .fact { margin-top: 20px; font-size: 30px; line-height: 1.3; color: var(--ink-2); }
+  .shop {
+    margin-top: auto;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+    font-size: 24px; font-weight: 600;
+  }
+  .shop span:last-child { font-weight: 400; color: var(--ink-2); }
+
+  /* 1:1 feed */
+  [data-f="square"] body { grid-template-rows: 600px 1fr; }
+  [data-f="square"] .copy { padding-top: 48px; padding-bottom: 52px; }
+  [data-f="square"] h1 { font-size: 60px; }
+
+  /* 4:5 feed */
+  [data-f="portrait"] body { grid-template-rows: 860px 1fr; }
+  [data-f="portrait"] .copy { padding-top: 60px; padding-bottom: 64px; }
+  [data-f="portrait"] h1 { font-size: 68px; }
+
+  /* 9:16 stories and reels. Meta covers roughly the top 14% and bottom 35% with its own UI,
+     so all text sits between 290px and 1240px. The photo carries the bottom of the frame. */
+  [data-f="story"] body { grid-template-rows: 760px 1fr; background: var(--green-deep); }
+  [data-f="story"] .copy { grid-row: 1; justify-content: flex-end; padding-bottom: 56px; color: #fff; }
+  [data-f="story"] .photo { grid-row: 2; }
+  [data-f="story"] .photo img { object-position: 50% 30%; }
+  [data-f="story"] h1 { font-size: 76px; }
+  [data-f="story"] .fact { color: #D5E2DA; }
+  [data-f="story"] .shop { order: -1; margin: 0 0 40px; border: 0; padding: 0; color: #fff; }
+  [data-f="story"] .shop span:last-child { color: #D5E2DA; }
+</style>
+</head>
+<body>
+  <div class="photo"><img src="../photos/demo/rosemary-oil.jpg" alt="Amber dropper bottle of rosemary oil among rosemary sprigs on a wooden table"></div>
+  <div class="copy">
+    <h1>Rosemary scalp oil, made in small batches.</h1>
+    <p class="fact">50 ml glass dropper bottle. £18.</p>
+    <p class="shop"><span>Moorfield Apothecary</span><span>Free UK delivery over £30</span></p>
+  </div>
+</body>
+</html>
